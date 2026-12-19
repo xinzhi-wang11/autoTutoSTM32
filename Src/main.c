@@ -20,16 +20,24 @@
 
 #define RCC_AHBENR  (*(volatile uint32_t *)0x40021014U)
 #define GPIOA_MODER (*(volatile uint32_t *)0x48000000U)
+#define GPIOC_MODER (*(volatile uint32_t *)0x48000800U)
 #define GPIOA_ODR   (*(volatile uint32_t *)0x48000014U)
+#define GPIOC_IDR   (*(volatile uint32_t *)0x48000810U)
+uint8_t previous = 1;
+uint8_t current;
 int main(void)
 {
 	RCC_AHBENR|=(1U<<17);
+	RCC_AHBENR|=(1U<<19);
 	(void)RCC_AHBENR;
 	GPIOA_MODER &=~(3U<<10);
 	GPIOA_MODER |=  (1U << 10);
+	GPIOC_MODER &=~(3U<<26);
     /* Loop forever */
 	for(;;){
-        GPIOA_ODR |= (1U << 5);   // 点亮
-        GPIOA_ODR &= ~(1U << 5);  // 熄灭
+		current = (GPIOC_IDR&(1U<<13))>>13;
+		if(previous && !current)
+			GPIOA_ODR ^= (1U << 5);
+		previous = current;
 	}
 }
