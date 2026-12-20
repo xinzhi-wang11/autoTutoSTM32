@@ -23,6 +23,9 @@
 #define GPIOC_MODER (*(volatile uint32_t *)0x48000800U)
 #define GPIOA_ODR   (*(volatile uint32_t *)0x48000014U)
 #define GPIOC_IDR   (*(volatile uint32_t *)0x48000810U)
+#define RCC_CFGR (*(volatile uint32_t *)0x40021004U)
+
+
 uint8_t previous = 1;
 uint8_t current;
 int main(void)
@@ -30,14 +33,17 @@ int main(void)
 	RCC_AHBENR|=(1U<<17);
 	RCC_AHBENR|=(1U<<19);
 	(void)RCC_AHBENR;
+	//RCC_CFGR &= ~(15U << 4);
+	//RCC_CFGR |=  (8U << 4);
 	GPIOA_MODER &=~(3U<<10);
 	GPIOA_MODER |=  (1U << 10);
 	GPIOC_MODER &=~(3U<<26);
     /* Loop forever */
 	for(;;){
-		current = (GPIOC_IDR&(1U<<13))>>13;
-		if(previous && !current)
-			GPIOA_ODR ^= (1U << 5);
-		previous = current;
+		GPIOA_ODR ^= (1U << 5);
+
+	    for (volatile uint32_t i = 0; i < 250000U; i++)
+	    {
+	    }
 	}
 }
