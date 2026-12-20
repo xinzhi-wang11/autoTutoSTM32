@@ -16,34 +16,93 @@
  ******************************************************************************
  */
 
+
+
 #include <stdint.h>
 
-#define RCC_AHBENR  (*(volatile uint32_t *)0x40021014U)
-#define GPIOA_MODER (*(volatile uint32_t *)0x48000000U)
-#define GPIOC_MODER (*(volatile uint32_t *)0x48000800U)
-#define GPIOA_ODR   (*(volatile uint32_t *)0x48000014U)
-#define GPIOC_IDR   (*(volatile uint32_t *)0x48000810U)
-#define RCC_CFGR (*(volatile uint32_t *)0x40021004U)
+#define REG32(a) (*(volatile uint32_t *)(a))
+
+// RCC
+#define RCC_AHBENR     REG32(0x40021014U)
+#define RCC_APB2ENR    REG32(0x40021018U)
+
+// GPIO
+#define GPIOA_MODER    REG32(0x48000000U)
+#define GPIOA_ODR      REG32(0x48000014U)
+#define GPIOC_MODER    REG32(0x48000800U)
+
+// SYSCFG
+#define SYSCFG_EXTICR4 REG32(0x40010014U)
+
+// EXTI
+#define EXTI_IMR       REG32(0x40010400U)
+#define EXTI_RTSR      REG32(0x40010408U)
+#define EXTI_FTSR      REG32(0x4001040CU)
+#define EXTI_PR        REG32(0x40010414U)
+
+// NVIC
+#define NVIC_ISER      REG32(0xE000E100U)
+
+#define BUTTON         (1U << 13)
 
 
-uint8_t previous = 1;
-uint8_t current;
+
+static volatile uint32_t fast = 0;
+
+void EXTI4_15_IRQHandler(void)
+{
+    // 判断是否为 PC13 触发的中断
+    if (EXTI_PR & BUTTON)
+    {
+        // 清除中断标志
+        EXTI_PR = BUTTON;
+
+        // 切换闪烁速度
+        fast ^= 1U;
+    }
+}
+
+
 int main(void)
 {
-	RCC_AHBENR|=(1U<<17);
-	RCC_AHBENR|=(1U<<19);
-	(void)RCC_AHBENR;
-	//RCC_CFGR &= ~(15U << 4);
-	//RCC_CFGR |=  (8U << 4);
-	GPIOA_MODER &=~(3U<<10);
-	GPIOA_MODER |=  (1U << 10);
-	GPIOC_MODER &=~(3U<<26);
-    /* Loop forever */
-	for(;;){
-		GPIOA_ODR ^= (1U << 5);
+    // 1. 开启 GPIOA、GPIOC 时钟
+    RCC_AHBENR |= (1U << 17) | (1U << 19);
 
-	    for (volatile uint32_t i = 0; i < 250000U; i++)
-	    {
-	    }
-	}
+    // 2. 开启 SYSCFG 时钟
+    RCC_APB2ENR |= 1U;
+    (void)RCC_APB2ENR;
+
+    // 3. PA5 输出模式
+    GPIOA_MODER &= ~(3U << 10);
+    GPIOA_MODER |=  (1U << 10);
+
+    // 4. PC13 输入模式
+    GPIOC_MODER &= ~(3U << 26);
+
+    // 5. 将 PC13 连接至 EXTI13
+    SYSCFG_EXTICR4 &= ~(15U << 4);
+    SYSCFG_EXTICR4 |=  (2U << 4);
+
+    // 6. 配置下降沿触发
+    EXTI_RTSR &= ~BUTTON;
+    EXTI_FTSR |= BUTTON;
+
+    // 7. 清除旧标志，允许中断请求
+    EXTI_PR = BUTTON;
+    EXTI_IMR |= BUTTON;
+
+    // 8. NVIC 开启 IRQ7
+    NVIC_ISER = (1U << 7);
+
+    // 9. 主循环
+    for (;;)
+    {
+        GPIOA_ODR ^= (1U << 5);
+
+        uint32_t limit = fast ? 50000U : 250000U;
+
+        for (volatile uint32_t i = 0; i < limit; ++i)
+        {
+        }
+    }
 }
