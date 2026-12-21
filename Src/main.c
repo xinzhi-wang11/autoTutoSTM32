@@ -17,7 +17,6 @@
  */
 
 
-
 #include <stdint.h>
 
 #define REG32(a) (*(volatile uint32_t *)(a))
@@ -30,6 +29,7 @@
 #define GPIOA_MODER    REG32(0x48000000U)
 #define GPIOA_ODR      REG32(0x48000014U)
 #define GPIOC_MODER    REG32(0x48000800U)
+#define GPIOC_IDR      REG32(0x48000810U)
 
 // SYSCFG
 #define SYSCFG_EXTICR4 REG32(0x40010014U)
@@ -43,66 +43,39 @@
 // NVIC
 #define NVIC_ISER      REG32(0xE000E100U)
 
-#define BUTTON         (1U << 13)
-
-
-
-static volatile uint32_t fast = 0;
-
+static volatile uint8_t etat = 0;
 void EXTI4_15_IRQHandler(void)
 {
-    // 判断是否为 PC13 触发的中断
-    if (EXTI_PR & BUTTON)
-    {
-        // 清除中断标志
-        EXTI_PR = BUTTON;
-
-        // 切换闪烁速度
-        fast ^= 1U;
-    }
+	if(EXTI_PR & (1U<<13))
+	{
+		EXTI_PR = (1U<<13);
+		etat = (etat<3) ? etat+1 : 0;
+	}
 }
-
 
 int main(void)
 {
-    // 1. 开启 GPIOA、GPIOC 时钟
-    RCC_AHBENR |= (1U << 17) | (1U << 19);
-
-    // 2. 开启 SYSCFG 时钟
-    RCC_APB2ENR |= 1U;
-    (void)RCC_APB2ENR;
-
-    // 3. PA5 输出模式
-    GPIOA_MODER &= ~(3U << 10);
-    GPIOA_MODER |=  (1U << 10);
-
-    // 4. PC13 输入模式
-    GPIOC_MODER &= ~(3U << 26);
-
-    // 5. 将 PC13 连接至 EXTI13
-    SYSCFG_EXTICR4 &= ~(15U << 4);
-    SYSCFG_EXTICR4 |=  (2U << 4);
-
-    // 6. 配置下降沿触发
-    EXTI_RTSR &= ~BUTTON;
-    EXTI_FTSR |= BUTTON;
-
-    // 7. 清除旧标志，允许中断请求
-    EXTI_PR = BUTTON;
-    EXTI_IMR |= BUTTON;
-
-    // 8. NVIC 开启 IRQ7
-    NVIC_ISER = (1U << 7);
-
-    // 9. 主循环
-    for (;;)
-    {
-        GPIOA_ODR ^= (1U << 5);
-
-        uint32_t limit = fast ? 50000U : 250000U;
-
-        for (volatile uint32_t i = 0; i < limit; ++i)
-        {
-        }
-    }
+	RCC_AHBENR |= (1U<<17);
+	RCC_AHBENR |= (1U<<19);
+	RCC_APB2ENR |=(1U);
+	(void)RCC_APB2ENR;
+	GPIOA_MODER&=~(3U<<10);
+	GPIOA_MODER|= (1U<<10);
+	GPIOC_MODER&=~(3U<<26);
+	GPIOA_ODR &=~(1U<<5);
+	SYSCFG_EXTICR4 &=~(15U<<4);
+	SYSCFG_EXTICR4 |= (2U<<4);
+	EXTI_RTSR &=~(1U<<13);
+	EXTI_FTSR |=(1U<<13);
+	EXTI_IMR  |=(1U<<13);
+	EXTI_PR = (1U<<13);
+	NVIC_ISER |=(1U<<7);
+	while(1){
+		switch(etat){
+			case 0 : GPIOA_ODR &=~(1U<<5);break;
+			case 1 : GPIOA_ODR ^= (1U<<5); for(volatile uint32_t i = 0; i<250000; i++); break;
+			case 2 : GPIOA_ODR ^= (1U<<5); for(volatile uint32_t i = 0; i<25000; i++); break;
+			default : GPIOA_ODR |=(1U<<5); break;
+		}
+	}
 }
