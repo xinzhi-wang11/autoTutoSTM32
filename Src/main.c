@@ -23,59 +23,45 @@
 
 // RCC
 #define RCC_AHBENR     REG32(0x40021014U)
-#define RCC_APB2ENR    REG32(0x40021018U)
+#define RCC_APB1ENR    REG32(0x4002101CU)
 
 // GPIO
 #define GPIOA_MODER    REG32(0x48000000U)
 #define GPIOA_ODR      REG32(0x48000014U)
-#define GPIOC_MODER    REG32(0x48000800U)
-#define GPIOC_IDR      REG32(0x48000810U)
 
-// SYSCFG
-#define SYSCFG_EXTICR4 REG32(0x40010014U)
-
-// EXTI
-#define EXTI_IMR       REG32(0x40010400U)
-#define EXTI_RTSR      REG32(0x40010408U)
-#define EXTI_FTSR      REG32(0x4001040CU)
-#define EXTI_PR        REG32(0x40010414U)
-
-// NVIC
+// TIM2
+#define TIM2_CR1       REG32(0x40000000U)
+#define TIM2_SR        REG32(0x40000010U)
+#define TIM2_EGR       REG32(0x40000014U)
+#define TIM2_CNT       REG32(0x40000024U)
+#define TIM2_PSC       REG32(0x40000028U)
+#define TIM2_ARR       REG32(0x4000002CU)
+#define TIM2_DIER      REG32(0x4000000CU)
 #define NVIC_ISER      REG32(0xE000E100U)
 
-static volatile uint8_t etat = 0;
-void EXTI4_15_IRQHandler(void)
+void TIM2_IRQHandler(void)
 {
-	if(EXTI_PR & (1U<<13))
+	if(TIM2_SR & 1U)
 	{
-		EXTI_PR = (1U<<13);
-		etat = (etat<3) ? etat+1 : 0;
+		TIM2_SR = 0;
+	    GPIOA_ODR ^= (1U << 5);
 	}
 }
-
 int main(void)
 {
+	RCC_APB1ENR |= 1U;
 	RCC_AHBENR |= (1U<<17);
-	RCC_AHBENR |= (1U<<19);
-	RCC_APB2ENR |=(1U);
-	(void)RCC_APB2ENR;
-	GPIOA_MODER&=~(3U<<10);
-	GPIOA_MODER|= (1U<<10);
-	GPIOC_MODER&=~(3U<<26);
-	GPIOA_ODR &=~(1U<<5);
-	SYSCFG_EXTICR4 &=~(15U<<4);
-	SYSCFG_EXTICR4 |= (2U<<4);
-	EXTI_RTSR &=~(1U<<13);
-	EXTI_FTSR |=(1U<<13);
-	EXTI_IMR  |=(1U<<13);
-	EXTI_PR = (1U<<13);
-	NVIC_ISER |=(1U<<7);
-	while(1){
-		switch(etat){
-			case 0 : GPIOA_ODR &=~(1U<<5);break;
-			case 1 : GPIOA_ODR ^= (1U<<5); for(volatile uint32_t i = 0; i<250000; i++); break;
-			case 2 : GPIOA_ODR ^= (1U<<5); for(volatile uint32_t i = 0; i<25000; i++); break;
-			default : GPIOA_ODR |=(1U<<5); break;
-		}
+	GPIOA_MODER &=~(3U<<10);
+	GPIOA_MODER |=(1U<<10);
+	TIM2_PSC = 7999;
+	TIM2_ARR = 499;
+	TIM2_EGR = (1U << 0);
+	TIM2_SR = 0;
+	TIM2_CR1 |= (1U << 0);
+	TIM2_DIER |= (1U << 0);
+	NVIC_ISER = (1U << 15);
+	GPIOA_ODR &=~ (1U << 5);
+	while(1)
+	{
 	}
 }

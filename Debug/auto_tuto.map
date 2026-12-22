@@ -541,134 +541,134 @@ LOAD /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.id
                 0x08000000                g_pfnVectors
                 0x080000c0                        . = ALIGN (0x4)
 
-.text           0x080000c0      0x2b8
+.text           0x080000c0      0x1e8
                 0x080000c0                        . = ALIGN (0x4)
  *(.text)
  .text          0x080000c0       0x48 /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.macosaarch64_1.0.0.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/crtbegin.o
  *(.text*)
- .text.EXTI4_15_IRQHandler
-                0x08000108       0x44 ./Src/main.o
-                0x08000108                EXTI4_15_IRQHandler
- .text.main     0x0800014c      0x178 ./Src/main.o
-                0x0800014c                main
+ .text.TIM2_IRQHandler
+                0x08000108       0x30 ./Src/main.o
+                0x08000108                TIM2_IRQHandler
+ .text.main     0x08000138       0xbc ./Src/main.o
+                0x08000138                main
  .text.Reset_Handler
-                0x080002c4       0x50 ./Startup/startup_stm32f072rbtx.o
-                0x080002c4                Reset_Handler
+                0x080001f4       0x50 ./Startup/startup_stm32f072rbtx.o
+                0x080001f4                Reset_Handler
  .text.Default_Handler
-                0x08000314        0x2 ./Startup/startup_stm32f072rbtx.o
-                0x08000314                TIM1_BRK_UP_TRG_COM_IRQHandler
-                0x08000314                TSC_IRQHandler
-                0x08000314                HardFault_Handler
-                0x08000314                SysTick_Handler
-                0x08000314                PVD_IRQHandler
-                0x08000314                PendSV_Handler
-                0x08000314                NMI_Handler
-                0x08000314                I2C1_IRQHandler
-                0x08000314                RCC_CRS_IRQHandler
-                0x08000314                SPI1_IRQHandler
-                0x08000314                TIM6_DAC_IRQHandler
-                0x08000314                USART3_4_IRQHandler
-                0x08000314                EXTI2_3_IRQHandler
-                0x08000314                I2C2_IRQHandler
-                0x08000314                TIM17_IRQHandler
-                0x08000314                CEC_CAN_IRQHandler
-                0x08000314                RTC_IRQHandler
-                0x08000314                TIM16_IRQHandler
-                0x08000314                TIM3_IRQHandler
-                0x08000314                Default_Handler
-                0x08000314                TIM14_IRQHandler
-                0x08000314                TIM7_IRQHandler
-                0x08000314                TIM15_IRQHandler
-                0x08000314                EXTI0_1_IRQHandler
-                0x08000314                USB_IRQHandler
-                0x08000314                SPI2_IRQHandler
-                0x08000314                DMA1_CH1_IRQHandler
-                0x08000314                SVC_Handler
-                0x08000314                WWDG_IRQHandler
-                0x08000314                TIM2_IRQHandler
-                0x08000314                ADC_COMP_IRQHandler
-                0x08000314                USART2_IRQHandler
-                0x08000314                FLASH_IRQHandler
-                0x08000314                USART1_IRQHandler
-                0x08000314                TIM1_CC_IRQHandler
- *fill*         0x08000316        0x2 
+                0x08000244        0x2 ./Startup/startup_stm32f072rbtx.o
+                0x08000244                TIM1_BRK_UP_TRG_COM_IRQHandler
+                0x08000244                TSC_IRQHandler
+                0x08000244                HardFault_Handler
+                0x08000244                SysTick_Handler
+                0x08000244                PVD_IRQHandler
+                0x08000244                PendSV_Handler
+                0x08000244                NMI_Handler
+                0x08000244                I2C1_IRQHandler
+                0x08000244                RCC_CRS_IRQHandler
+                0x08000244                SPI1_IRQHandler
+                0x08000244                TIM6_DAC_IRQHandler
+                0x08000244                USART3_4_IRQHandler
+                0x08000244                EXTI2_3_IRQHandler
+                0x08000244                I2C2_IRQHandler
+                0x08000244                TIM17_IRQHandler
+                0x08000244                CEC_CAN_IRQHandler
+                0x08000244                RTC_IRQHandler
+                0x08000244                TIM16_IRQHandler
+                0x08000244                TIM3_IRQHandler
+                0x08000244                EXTI4_15_IRQHandler
+                0x08000244                Default_Handler
+                0x08000244                TIM14_IRQHandler
+                0x08000244                TIM7_IRQHandler
+                0x08000244                TIM15_IRQHandler
+                0x08000244                EXTI0_1_IRQHandler
+                0x08000244                USB_IRQHandler
+                0x08000244                SPI2_IRQHandler
+                0x08000244                DMA1_CH1_IRQHandler
+                0x08000244                SVC_Handler
+                0x08000244                WWDG_IRQHandler
+                0x08000244                ADC_COMP_IRQHandler
+                0x08000244                USART2_IRQHandler
+                0x08000244                FLASH_IRQHandler
+                0x08000244                USART1_IRQHandler
+                0x08000244                TIM1_CC_IRQHandler
+ *fill*         0x08000246        0x2 
  .text.__libc_init_array
-                0x08000318       0x48 /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.macosaarch64_1.0.0.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc_nano.a(libc_a-init.o)
-                0x08000318                __libc_init_array
+                0x08000248       0x48 /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.macosaarch64_1.0.0.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc_nano.a(libc_a-init.o)
+                0x08000248                __libc_init_array
  *(.glue_7)
- .glue_7        0x08000360        0x0 linker stubs
+ .glue_7        0x08000290        0x0 linker stubs
  *(.glue_7t)
- .glue_7t       0x08000360        0x0 linker stubs
+ .glue_7t       0x08000290        0x0 linker stubs
  *(.eh_frame)
- .eh_frame      0x08000360        0x0 /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.macosaarch64_1.0.0.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/crtbegin.o
+ .eh_frame      0x08000290        0x0 /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.macosaarch64_1.0.0.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/crtbegin.o
  *(.init)
- .init          0x08000360        0x4 /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.macosaarch64_1.0.0.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/crti.o
-                0x08000360                _init
- .init          0x08000364        0x8 /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.macosaarch64_1.0.0.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/crtn.o
+ .init          0x08000290        0x4 /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.macosaarch64_1.0.0.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/crti.o
+                0x08000290                _init
+ .init          0x08000294        0x8 /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.macosaarch64_1.0.0.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/crtn.o
  *(.fini)
- .fini          0x0800036c        0x4 /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.macosaarch64_1.0.0.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/crti.o
-                0x0800036c                _fini
- .fini          0x08000370        0x8 /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.macosaarch64_1.0.0.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/crtn.o
-                0x08000378                        . = ALIGN (0x4)
-                0x08000378                        _etext = .
+ .fini          0x0800029c        0x4 /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.macosaarch64_1.0.0.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/crti.o
+                0x0800029c                _fini
+ .fini          0x080002a0        0x8 /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.macosaarch64_1.0.0.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/crtn.o
+                0x080002a8                        . = ALIGN (0x4)
+                0x080002a8                        _etext = .
 
-.vfp11_veneer   0x08000378        0x0
- .vfp11_veneer  0x08000378        0x0 linker stubs
+.vfp11_veneer   0x080002a8        0x0
+ .vfp11_veneer  0x080002a8        0x0 linker stubs
 
-.v4_bx          0x08000378        0x0
- .v4_bx         0x08000378        0x0 linker stubs
+.v4_bx          0x080002a8        0x0
+ .v4_bx         0x080002a8        0x0 linker stubs
 
-.iplt           0x08000378        0x0
- .iplt          0x08000378        0x0 /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.macosaarch64_1.0.0.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/crtbegin.o
+.iplt           0x080002a8        0x0
+ .iplt          0x080002a8        0x0 /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.macosaarch64_1.0.0.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/crtbegin.o
 
-.rodata         0x08000378        0x0
-                0x08000378                        . = ALIGN (0x4)
+.rodata         0x080002a8        0x0
+                0x080002a8                        . = ALIGN (0x4)
  *(.rodata)
  *(.rodata*)
-                0x08000378                        . = ALIGN (0x4)
+                0x080002a8                        . = ALIGN (0x4)
 
-.ARM.extab      0x08000378        0x0
-                0x08000378                        . = ALIGN (0x4)
+.ARM.extab      0x080002a8        0x0
+                0x080002a8                        . = ALIGN (0x4)
  *(.ARM.extab* .gnu.linkonce.armextab.*)
-                0x08000378                        . = ALIGN (0x4)
+                0x080002a8                        . = ALIGN (0x4)
 
-.ARM            0x08000378        0x0
-                0x08000378                        . = ALIGN (0x4)
-                0x08000378                        __exidx_start = .
+.ARM            0x080002a8        0x0
+                0x080002a8                        . = ALIGN (0x4)
+                0x080002a8                        __exidx_start = .
  *(.ARM.exidx*)
-                0x08000378                        __exidx_end = .
-                0x08000378                        . = ALIGN (0x4)
+                0x080002a8                        __exidx_end = .
+                0x080002a8                        . = ALIGN (0x4)
 
-.preinit_array  0x08000378        0x0
-                0x08000378                        . = ALIGN (0x4)
-                0x08000378                        PROVIDE (__preinit_array_start = .)
+.preinit_array  0x080002a8        0x0
+                0x080002a8                        . = ALIGN (0x4)
+                0x080002a8                        PROVIDE (__preinit_array_start = .)
  *(.preinit_array*)
-                0x08000378                        PROVIDE (__preinit_array_end = .)
-                0x08000378                        . = ALIGN (0x4)
+                0x080002a8                        PROVIDE (__preinit_array_end = .)
+                0x080002a8                        . = ALIGN (0x4)
 
-.init_array     0x08000378        0x4
-                0x08000378                        . = ALIGN (0x4)
-                0x08000378                        PROVIDE (__init_array_start = .)
+.init_array     0x080002a8        0x4
+                0x080002a8                        . = ALIGN (0x4)
+                0x080002a8                        PROVIDE (__init_array_start = .)
  *(SORT_BY_NAME(.init_array.*))
  *(.init_array*)
- .init_array    0x08000378        0x4 /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.macosaarch64_1.0.0.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/crtbegin.o
-                0x0800037c                        PROVIDE (__init_array_end = .)
-                0x0800037c                        . = ALIGN (0x4)
+ .init_array    0x080002a8        0x4 /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.macosaarch64_1.0.0.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/crtbegin.o
+                0x080002ac                        PROVIDE (__init_array_end = .)
+                0x080002ac                        . = ALIGN (0x4)
 
-.fini_array     0x0800037c        0x4
-                0x0800037c                        . = ALIGN (0x4)
+.fini_array     0x080002ac        0x4
+                0x080002ac                        . = ALIGN (0x4)
                 [!provide]                        PROVIDE (__fini_array_start = .)
  *(SORT_BY_NAME(.fini_array.*))
  *(.fini_array*)
- .fini_array    0x0800037c        0x4 /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.macosaarch64_1.0.0.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/crtbegin.o
+ .fini_array    0x080002ac        0x4 /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.macosaarch64_1.0.0.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/crtbegin.o
                 [!provide]                        PROVIDE (__fini_array_end = .)
-                0x08000380                        . = ALIGN (0x4)
-                0x08000380                        _sidata = LOADADDR (.data)
+                0x080002b0                        . = ALIGN (0x4)
+                0x080002b0                        _sidata = LOADADDR (.data)
 
-.rel.dyn        0x08000380        0x0
- .rel.iplt      0x08000380        0x0 /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.macosaarch64_1.0.0.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/crtbegin.o
+.rel.dyn        0x080002b0        0x0
+ .rel.iplt      0x080002b0        0x0 /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.macosaarch64_1.0.0.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/crtbegin.o
 
-.data           0x20000000        0x0 load address 0x08000380
+.data           0x20000000        0x0 load address 0x080002b0
                 0x20000000                        . = ALIGN (0x4)
                 0x20000000                        _sdata = .
  *(.data)
@@ -678,26 +678,25 @@ LOAD /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.id
                 0x20000000                        . = ALIGN (0x4)
                 0x20000000                        _edata = .
 
-.igot.plt       0x20000000        0x0 load address 0x08000380
+.igot.plt       0x20000000        0x0 load address 0x080002b0
  .igot.plt      0x20000000        0x0 /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.macosaarch64_1.0.0.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/crtbegin.o
                 0x20000000                        . = ALIGN (0x4)
 
-.bss            0x20000000       0x20 load address 0x08000380
+.bss            0x20000000       0x1c load address 0x080002b0
                 0x20000000                        _sbss = .
                 0x20000000                        __bss_start__ = _sbss
  *(.bss)
  .bss           0x20000000       0x1c /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.macosaarch64_1.0.0.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/crtbegin.o
  *(.bss*)
- .bss.etat      0x2000001c        0x1 ./Src/main.o
  *(COMMON)
-                0x20000020                        . = ALIGN (0x4)
- *fill*         0x2000001d        0x3 
-                0x20000020                        _ebss = .
-                0x20000020                        __bss_end__ = _ebss
+                0x2000001c                        . = ALIGN (0x4)
+                0x2000001c                        _ebss = .
+                0x2000001c                        __bss_end__ = _ebss
 
 ._user_heap_stack
-                0x20000020      0x600 load address 0x08000380
+                0x2000001c      0x604 load address 0x080002b0
                 0x20000020                        . = ALIGN (0x8)
+ *fill*         0x2000001c        0x4 
                 [!provide]                        PROVIDE (end = .)
                 0x20000020                        PROVIDE (_end = .)
                 0x20000220                        . = (. + _Min_Heap_Size)
@@ -732,13 +731,13 @@ LOAD /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.id
 LOAD /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.macosaarch64_1.0.0.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libm.a
 LOAD /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.macosaarch64_1.0.0.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/libgcc.a
 
-.debug_info     0x00000000      0x148
- .debug_info    0x00000000      0x118 ./Src/main.o
- .debug_info    0x00000118       0x30 ./Startup/startup_stm32f072rbtx.o
+.debug_info     0x00000000       0xe1
+ .debug_info    0x00000000       0xb1 ./Src/main.o
+ .debug_info    0x000000b1       0x30 ./Startup/startup_stm32f072rbtx.o
 
-.debug_abbrev   0x00000000       0xd4
- .debug_abbrev  0x00000000       0xb0 ./Src/main.o
- .debug_abbrev  0x000000b0       0x24 ./Startup/startup_stm32f072rbtx.o
+.debug_abbrev   0x00000000       0x93
+ .debug_abbrev  0x00000000       0x6f ./Src/main.o
+ .debug_abbrev  0x0000006f       0x24 ./Startup/startup_stm32f072rbtx.o
 
 .debug_aranges  0x00000000       0x50
  .debug_aranges
@@ -763,22 +762,22 @@ LOAD /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.id
  .debug_macro   0x00000d69       0x6a ./Src/main.o
  .debug_macro   0x00000dd3      0x1df ./Src/main.o
 
-.debug_line     0x00000000      0x51e
- .debug_line    0x00000000      0x4a3 ./Src/main.o
- .debug_line    0x000004a3       0x7b ./Startup/startup_stm32f072rbtx.o
+.debug_line     0x00000000      0x49a
+ .debug_line    0x00000000      0x41f ./Src/main.o
+ .debug_line    0x0000041f       0x7b ./Startup/startup_stm32f072rbtx.o
 
-.debug_str      0x00000000     0x3d38
- .debug_str     0x00000000     0x3d38 ./Src/main.o
-                               0x3e65 (size before relaxing)
- .debug_str     0x00003d38       0x7a ./Startup/startup_stm32f072rbtx.o
+.debug_str      0x00000000     0x3d1a
+ .debug_str     0x00000000     0x3d1a ./Src/main.o
+                               0x3e3f (size before relaxing)
+ .debug_str     0x00003d1a       0x7a ./Startup/startup_stm32f072rbtx.o
 
 .comment        0x00000000       0x43
  .comment       0x00000000       0x43 ./Src/main.o
                                  0x44 (size before relaxing)
 
-.debug_frame    0x00000000       0x78
- .debug_frame   0x00000000       0x4c ./Src/main.o
- .debug_frame   0x0000004c       0x2c /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.macosaarch64_1.0.0.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc_nano.a(libc_a-init.o)
+.debug_frame    0x00000000       0x74
+ .debug_frame   0x00000000       0x48 ./Src/main.o
+ .debug_frame   0x00000048       0x2c /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.macosaarch64_1.0.0.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc_nano.a(libc_a-init.o)
 
 .debug_line_str
                 0x00000000       0x5e
