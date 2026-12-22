@@ -24,11 +24,12 @@
 // RCC
 #define RCC_AHBENR     REG32(0x40021014U)
 #define RCC_APB1ENR    REG32(0x4002101CU)
-
+#define RCC_APB2ENR    REG32(0x40021018U)
 // GPIO
 #define GPIOA_MODER    REG32(0x48000000U)
 #define GPIOA_AFRL     REG32(0x48000020U)
-
+#define GPIOC_MODER    REG32(0x48000800U)
+#define GPIOC_IDR      REG32(0x48000810U)
 // TIM2
 #define TIM2_CR1       REG32(0x40000000U)
 #define TIM2_SR        REG32(0x40000010U)
@@ -42,16 +43,30 @@
 #define TIM2_DIER      REG32(0x4000000CU)
 #define NVIC_ISER      REG32(0xE000E100U)
 
+#define SYSCFG_EXTICR4 REG32(0x40010014U)
+#define EXTI_RTSR      REG32(0x40010408U)
+#define EXTI_FTSR      REG32(0x4001040CU)
+#define EXTI_IMR       REG32(0x40010400U)
+#define EXTI_PR        REG32(0x40010414U)
+
 static uint16_t        brightness = 0;
 static uint8_t         direction = 1;
 static uint8_t         counter = 0;
-
+static uint8_t         etat = 1;
+void EXTI4_15_IRQHandler(void)
+{
+	if(EXTI_PR & (1U<<13))
+	{
+		EXTI_PR = (1U<<13);
+		etat = (etat<2)? etat+1: 0;
+	}
+}
 void TIM2_IRQHandler(void)
 {
 	if(TIM2_SR & 1U)
 	{
 		TIM2_SR = 0;
-		if(counter == 0)
+		if(counter < etat)
 			counter++;
 		else
 		{
@@ -84,8 +99,12 @@ int main(void)
 {
 	RCC_APB1ENR |= 1U;
 	RCC_AHBENR |= (1U<<17);
+	RCC_AHBENR |= (1U<<19);
+	RCC_APB2ENR |=(1U);
+	(void)RCC_APB2ENR;
 	GPIOA_MODER &=~(3U<<10);
 	GPIOA_MODER |=(2U<<10);
+	GPIOC_MODER &=~(3U<<26);
 	GPIOA_AFRL &= ~(15U << 20);
 	GPIOA_AFRL |=  (2U<<20);
 	TIM2_PSC = 7;
@@ -103,6 +122,13 @@ int main(void)
 	TIM2_CCER |=  (1U << 0);
 	TIM2_CR1 |= (1U << 0);
 	TIM2_DIER |=(1U);
+	SYSCFG_EXTICR4 &=~(15U<<4);
+	SYSCFG_EXTICR4 |= (2U<<4);
+	EXTI_RTSR &=~(1U<<13);
+	EXTI_FTSR |=(1U<<13);
+	EXTI_IMR  |=(1U<<13);
+	EXTI_PR = (1U<<13);
+	NVIC_ISER |=(1U<<7);
 	NVIC_ISER |= (1U<<15);
 
 	while(1)
