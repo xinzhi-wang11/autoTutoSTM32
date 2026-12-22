@@ -27,24 +27,57 @@
 
 // GPIO
 #define GPIOA_MODER    REG32(0x48000000U)
-#define GPIOA_ODR      REG32(0x48000014U)
+#define GPIOA_AFRL     REG32(0x48000020U)
 
 // TIM2
 #define TIM2_CR1       REG32(0x40000000U)
 #define TIM2_SR        REG32(0x40000010U)
 #define TIM2_EGR       REG32(0x40000014U)
+#define TIM2_CCMR1     REG32(0x40000018U)
+#define TIM2_CCER      REG32(0x40000020U)
 #define TIM2_CNT       REG32(0x40000024U)
 #define TIM2_PSC       REG32(0x40000028U)
 #define TIM2_ARR       REG32(0x4000002CU)
+#define TIM2_CCR1      REG32(0x40000034U)
 #define TIM2_DIER      REG32(0x4000000CU)
 #define NVIC_ISER      REG32(0xE000E100U)
+
+static uint16_t        brightness = 0;
+static uint8_t         direction = 1;
+static uint8_t         counter = 0;
 
 void TIM2_IRQHandler(void)
 {
 	if(TIM2_SR & 1U)
 	{
 		TIM2_SR = 0;
-	    GPIOA_ODR ^= (1U << 5);
+		if(counter == 0)
+			counter++;
+		else
+		{
+			counter = 0;
+			if(direction)
+			{
+				if(brightness<1000)
+					brightness++;
+				else
+				{
+					brightness--;
+					direction = 0;
+				}
+			}
+			else
+			{
+				if(brightness>0)
+					brightness--;
+				else
+				{
+				brightness++;
+				direction = 1;
+				}
+			}
+			TIM2_CCR1 = brightness;
+		}
 	}
 }
 int main(void)
@@ -52,15 +85,26 @@ int main(void)
 	RCC_APB1ENR |= 1U;
 	RCC_AHBENR |= (1U<<17);
 	GPIOA_MODER &=~(3U<<10);
-	GPIOA_MODER |=(1U<<10);
-	TIM2_PSC = 7999;
-	TIM2_ARR = 499;
+	GPIOA_MODER |=(2U<<10);
+	GPIOA_AFRL &= ~(15U << 20);
+	GPIOA_AFRL |=  (2U<<20);
+	TIM2_PSC = 7;
+	TIM2_ARR = 999;
+
+	TIM2_CCMR1 &= ~(3U << 0);
+	TIM2_CCMR1 &= ~(7U << 4);
+	TIM2_CCMR1 |=  (6U << 4);
+	TIM2_CCMR1 |= (1U << 3);
+
+	TIM2_CCR1 = brightness;
 	TIM2_EGR = (1U << 0);
 	TIM2_SR = 0;
+	TIM2_CCER &= ~(1U << 1);
+	TIM2_CCER |=  (1U << 0);
 	TIM2_CR1 |= (1U << 0);
-	TIM2_DIER |= (1U << 0);
-	NVIC_ISER = (1U << 15);
-	GPIOA_ODR &=~ (1U << 5);
+	TIM2_DIER |=(1U);
+	NVIC_ISER |= (1U<<15);
+
 	while(1)
 	{
 	}
